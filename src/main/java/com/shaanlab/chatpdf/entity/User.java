@@ -1,9 +1,8 @@
-package com.shaanlab.chatpdf.Entity;
+package com.shaanlab.chatpdf.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 @Entity
 @Data

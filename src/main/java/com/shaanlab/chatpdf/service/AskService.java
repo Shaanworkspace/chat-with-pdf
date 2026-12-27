@@ -1,37 +1,26 @@
-package com.shaanlab.chatpdf.Controller;
+package com.shaanlab.chatpdf.service;
 
-import com.shaanlab.chatpdf.Service.AskService;
-import com.shaanlab.chatpdf.Service.RAGService;
 import com.shaanlab.chatpdf.dto.Answer;
 import com.shaanlab.chatpdf.dto.AskRequest;
-import com.shaanlab.chatpdf.dto.AskResponse;
 import com.shaanlab.chatpdf.dto.Citation;
 import org.springframework.ai.document.Document;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-@RestController
-@RequestMapping("/api")
-public class AskController {
-
-	private final AskService askService;
+@Service
+public class AskService {
 	private final RAGService ragService;
 
-	public AskController(AskService askService, RAGService ragService) {
-		this.askService = askService;
+	public AskService( RAGService ragService) {
 		this.ragService = ragService;
 	}
 
-	@PostMapping("/ask")
-	public Answer ask(@AuthenticationPrincipal Long userId, @RequestBody AskRequest askRequest){
-        String question = askRequest.question();
+
+	public Answer ask(Long userId, AskRequest askRequest){
+		String question = askRequest.question();
 		String documentId = askRequest.documentId();
 
 		System.out.println(question+ "   "+documentId);
@@ -47,8 +36,9 @@ public class AskController {
 		if (!hasValidCitations(answer, passage)) {
 			return notFound();
 		}
-        return answer;
+		return answer;
 	}
+
 	private Answer notFound() {
 
 		return new Answer(
@@ -56,7 +46,6 @@ public class AskController {
 				List.of()
 		);
 	}
-
 	private boolean hasValidCitations(
 			Answer answer,
 			List<Document> passages) {

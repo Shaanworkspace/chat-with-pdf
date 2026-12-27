@@ -1,7 +1,7 @@
-package com.shaanlab.chatpdf.Service;
+package com.shaanlab.chatpdf.service;
 
-import com.shaanlab.chatpdf.Entity.User;
-import com.shaanlab.chatpdf.Repository.UserRepository;
+import com.shaanlab.chatpdf.entity.User;
+import com.shaanlab.chatpdf.repository.UserRepository;
 import com.shaanlab.chatpdf.dto.AuthRequest;
 import com.shaanlab.chatpdf.dto.AuthResponse;
 

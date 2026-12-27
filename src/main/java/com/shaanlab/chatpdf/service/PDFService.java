@@ -1,4 +1,4 @@
-package com.shaanlab.chatpdf.Service;
+package com.shaanlab.chatpdf.service;
 
 import com.shaanlab.chatpdf.dto.ChunkText;
 import com.shaanlab.chatpdf.dto.PageText;
@@ -9,10 +9,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.ai.document.Document;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.List;
 
 @Service
@@ -82,9 +79,6 @@ public class PDFService {
 		}
 		return chunkText;
 	}
-
-
-
 
 }
 

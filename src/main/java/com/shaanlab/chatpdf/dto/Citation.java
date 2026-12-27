@@ -1,4 +1,4 @@
 package com.shaanlab.chatpdf.dto;
 
-public record Citation (int page,int chunkIndex){
+public record Citation (int pageNumber, int chunkIndex){
 }

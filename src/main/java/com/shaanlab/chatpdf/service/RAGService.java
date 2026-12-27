@@ -1,10 +1,9 @@
-package com.shaanlab.chatpdf.Service;
+package com.shaanlab.chatpdf.service;
 
 import com.shaanlab.chatpdf.dto.Answer;
 import com.shaanlab.chatpdf.dto.Passage;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.vectorstore.SearchRequest;
-import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.ai.vectorstore.pinecone.PineconeVectorStore;
 import org.springframework.beans.factory.annotation.Value;
@@ -12,7 +11,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
 import org.springframework.ai.document.Document;
-import java.beans.Expression;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,7 +37,7 @@ public class RAGService {
 				.topK(TOP_K)
 				.filterExpression(filterExpressionBuilder.eq("documentId",documentId).build())
 				.build();
-		String namespace = "user- "+userId;
+		String namespace = "user-"+userId;
 		List<Document> passage = vectorStore.similaritySearch(searchRequest,namespace);
 		return passage;
 	}

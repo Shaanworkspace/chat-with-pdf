@@ -1,10 +1,9 @@
-package com.shaanlab.chatpdf.Controller;
+package com.shaanlab.chatpdf.controller;
 
-import com.shaanlab.chatpdf.Service.RAGService;
+import com.shaanlab.chatpdf.service.RAGService;
 import com.shaanlab.chatpdf.dto.Passage;
 import com.shaanlab.chatpdf.dto.SearchQuery;
 import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 

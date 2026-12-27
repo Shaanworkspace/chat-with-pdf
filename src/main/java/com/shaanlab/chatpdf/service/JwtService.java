@@ -1,4 +1,4 @@
-package com.shaanlab.chatpdf.Service;
+package com.shaanlab.chatpdf.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

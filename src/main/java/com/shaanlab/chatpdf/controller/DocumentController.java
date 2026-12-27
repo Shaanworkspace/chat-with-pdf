@@ -1,10 +1,8 @@
-package com.shaanlab.chatpdf.Controller;
+package com.shaanlab.chatpdf.controller;
 
-import com.shaanlab.chatpdf.Service.PDFService;
-import com.shaanlab.chatpdf.dto.ChunkText;
-import com.shaanlab.chatpdf.dto.PageText;
+import com.shaanlab.chatpdf.service.PDFService;
 import com.shaanlab.chatpdf.dto.UploadResponse;
-import com.shaanlab.chatpdf.pdf.IndexService;
+import com.shaanlab.chatpdf.service.IndexService;
 import org.springframework.ai.document.Document;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

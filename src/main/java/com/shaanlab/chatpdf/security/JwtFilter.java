@@ -1,6 +1,6 @@
-package com.shaanlab.chatpdf.Security;
+package com.shaanlab.chatpdf.security;
 
-import com.shaanlab.chatpdf.Service.JwtService;
+import com.shaanlab.chatpdf.service.JwtService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

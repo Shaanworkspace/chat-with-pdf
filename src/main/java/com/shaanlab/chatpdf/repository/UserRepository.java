@@ -1,7 +1,7 @@
-package com.shaanlab.chatpdf.Repository;
+package com.shaanlab.chatpdf.repository;
 
 
-import com.shaanlab.chatpdf.Entity.User;
+import com.shaanlab.chatpdf.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
