@@ -23,14 +23,18 @@ public class AskService {
 		String question = askRequest.question();
 		String documentId = askRequest.documentId();
 
-		System.out.println(question+ "   "+documentId);
-
 		List<Document> passage = ragService.search(userId, documentId,question);
 
 		Answer answer = ragService.answer(question, passage);
 
-		if (answer.citations().isEmpty()) {
-			return notFound();
+		if (answer == null
+				|| answer.citations() == null
+				|| answer.citations().isEmpty()) {
+
+			return new Answer(
+					"I could not find this in the PDF.",
+					List.of()
+			);
 		}
 
 		if (!hasValidCitations(answer, passage)) {
