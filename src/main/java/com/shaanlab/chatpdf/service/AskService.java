@@ -2,7 +2,9 @@ package com.shaanlab.chatpdf.service;
 
 import com.shaanlab.chatpdf.dto.Answer;
 import com.shaanlab.chatpdf.dto.AskRequest;
+import com.shaanlab.chatpdf.dto.ChatMemoryContext;
 import com.shaanlab.chatpdf.dto.Citation;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Service;
 
@@ -11,21 +13,26 @@ import java.util.List;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class AskService {
 	private final RAGService ragService;
-
-	public AskService( RAGService ragService) {
-		this.ragService = ragService;
-	}
+	private final ChatMemoryService chatMemoryService;
 
 
 	public Answer ask(Long userId, AskRequest askRequest){
 		String question = askRequest.question();
 		String documentId = askRequest.documentId();
 
-		List<Document> passage = ragService.search(userId, documentId,question);
+		String chatMemorySessionId = "user-"+userId+":pdf-"+documentId;
 
-		Answer answer = ragService.answer(question, passage);
+		ChatMemoryContext currChatMemoryContext = chatMemoryService.getChatMemory(chatMemorySessionId);
+
+		String reWrittenQuestion = chatMemoryService.rewriteQuestionUsingChatMemory(currChatMemoryContext.messages()
+				,question);
+
+		List<Document> passage = ragService.search(userId, documentId,reWrittenQuestion);
+
+		Answer answer = ragService.answer(reWrittenQuestion, passage);
 
 		if (answer == null
 				|| answer.citations() == null
@@ -40,6 +47,8 @@ public class AskService {
 		if (!hasValidCitations(answer, passage)) {
 			return notFound();
 		}
+
+		chatMemoryService.saveChatMemory(currChatMemoryContext,question,answer);
 		return answer;
 	}
 

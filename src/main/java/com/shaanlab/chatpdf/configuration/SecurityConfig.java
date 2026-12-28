@@ -25,7 +25,6 @@ public class SecurityConfig {
 				.authorizeHttpRequests(auth-> auth
 				.requestMatchers("/api/auth/login","/api/auth/register").permitAll()
 				.anyRequest().authenticated())
-
 				.exceptionHandling(exception->exception
 						.authenticationEntryPoint((request,response,error)->
 								response.setStatus(401)))
@@ -38,4 +37,5 @@ public class SecurityConfig {
 	public PasswordEncoder passwordEncoder(){
 		return new BCryptPasswordEncoder();
 	}
+
 }
