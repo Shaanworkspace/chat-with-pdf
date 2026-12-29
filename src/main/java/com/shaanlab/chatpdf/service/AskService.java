@@ -4,6 +4,7 @@ import com.shaanlab.chatpdf.dto.Answer;
 import com.shaanlab.chatpdf.dto.AskRequest;
 import com.shaanlab.chatpdf.dto.ChatMemoryContext;
 import com.shaanlab.chatpdf.dto.Citation;
+import com.shaanlab.chatpdf.entity.ChatSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Service;
@@ -17,13 +18,16 @@ import java.util.Set;
 public class AskService {
 	private final RAGService ragService;
 	private final ChatMemoryService chatMemoryService;
+	private final ChatSessionService chatSessionService;
 
 
 	public Answer ask(Long userId, AskRequest askRequest){
-		String question = askRequest.question();
-		String documentId = askRequest.documentId();
 
-		String chatMemorySessionId = "user-"+userId+":pdf-"+documentId;
+		ChatSession currentChatSession = chatSessionService.getChatSession(askRequest.chatSessionId(),userId);
+		String question = askRequest.question();
+		String documentId = currentChatSession.getDocumentId();
+
+		String chatMemorySessionId = "chat-session-"+currentChatSession.getChatSessionId();
 
 		ChatMemoryContext currChatMemoryContext = chatMemoryService.getChatMemory(chatMemorySessionId);
 

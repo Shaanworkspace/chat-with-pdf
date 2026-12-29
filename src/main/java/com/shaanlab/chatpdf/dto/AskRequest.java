@@ -1,4 +1,4 @@
 package com.shaanlab.chatpdf.dto;
 
-public record AskRequest(String documentId, String question) {
+public record AskRequest(Long chatSessionId, String question) {
 }

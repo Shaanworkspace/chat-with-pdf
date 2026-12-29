@@ -2,15 +2,15 @@ package com.shaanlab.chatpdf.service;
 
 import com.shaanlab.chatpdf.dto.Answer;
 import com.shaanlab.chatpdf.dto.ChatMemoryContext;
+import com.shaanlab.chatpdf.dto.ChatMessageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.MessageType;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.preretrieval.query.transformation.CompressionQueryTransformer;
-import org.springframework.ai.session.CreateSessionRequest;
-import org.springframework.ai.session.SessionEvent;
-import org.springframework.ai.session.SessionService;
+import org.springframework.ai.session.*;
 import org.springframework.ai.session.compaction.CompactionStrategy;
 import org.springframework.ai.session.compaction.CompactionTrigger;
 import org.springframework.ai.session.compaction.TurnCountTrigger;
@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -104,6 +105,25 @@ public class ChatMemoryService {
 		String rewrittenQuestion = transform.text();
 		System.out.println("rewritten : "+ rewrittenQuestion);
 		return rewrittenQuestion;
+	}
+
+	public List<ChatMessageResponse> getChatMemoryMessages(String chatMemorySessionId) {
+		EventFilter filter  = EventFilter.builder()
+				.eventTypes(Set.of(EventType.MESSAGE))
+				.messageTypes(Set.of(
+						MessageType.USER,
+						MessageType.ASSISTANT
+				))
+				.excludeSynthetic(true)
+				.build();
+        List<SessionEvent> sessionEventsList = sessionService.getEvents(chatMemorySessionId,filter);
+		List<ChatMessageResponse> chatMessageResponseList = sessionEventsList.stream().map(
+				event-> new ChatMessageResponse(event.getMessageType().getValue(),
+						event.getMessage().getText(),
+						(List<?>) event.getMetadata().getOrDefault("citations",List.of())
+				)
+		).toList();
+		return chatMessageResponseList;
 	}
 }
 
