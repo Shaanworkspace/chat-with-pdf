@@ -16,6 +16,11 @@ jobs:
       - name: 1. Get the code
         uses: actions/checkout@v4
 
+      - name: Normalize Docker image name
+        run: |
+          IMAGE=$(printf '%s' "$IMAGE" | tr -d '\r\n')
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
       - name: 2. Log in to Docker Hub
         run: echo "${{secrets.DOCKER_TOKEN}}" | docker login -u "${{secrets.DOCKER_USERNAME}}" --password-stdin
 
